@@ -284,7 +284,7 @@ const N = (t) => String(t).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u065
   ok(await p.evaluate(() => [...document.querySelector(".dnav .ub").children].map((e) => e.querySelector("button")?.id || e.className.split(" ")[0]).join(",") === "ubS,ubB,ub-u,ub-out"), "الترتيب: مبدّل الأنظمة، الإشعارات، الصورة والاسم، الخروج");
   await p.click("#ubS"); await p.waitForSelector("#ubSP:not([hidden]) .ub-sys");
   const sys = await p.$$eval("#ubSP .ub-sys", (l) => l.map((a) => [a.getAttribute("href"), a.querySelector("b").textContent]));
-  ok(sys.length === 8 && sys.map((x) => x[0]).join(" ") === "/digital-core/dashboard.html /self-evaluation/admin.html /smart-plans/#dashboard /teachers-community/#/home /indibati/dashboard.html /qiyami/dashboard.html /facility-booking/dashboard.html /report/desk.html", "مبدّل الأنظمة: الأنظمة الثمانية بروابط لوحات تحكمها");
+  ok(sys.length === 9 && sys.map((x) => x[0]).join(" ") === "/digital-core/dashboard.html /self-evaluation/admin.html /smart-plans/#dashboard /teachers-community/#/home /indibati/dashboard.html /smart-exams/dashboard.html /qiyami/dashboard.html /facility-booking/dashboard.html /report/desk.html", "مبدّل الأنظمة: الأنظمة التسعة بروابط لوحات تحكمها");
   await p.click("#ubB"); ok(await p.isHidden("#ubSP") && await p.isVisible("#ubP"), "فتح الإشعارات يغلق المبدّل (قائمة واحدة مفتوحة)");
   await p.click("#ubS"); ok(await p.isHidden("#ubP") && await p.isVisible("#ubSP"), "وفتح المبدّل يغلق الإشعارات");
   await shot(p, "12-switcher"); await p.screenshot({ path: `${OUT}/12-switcher-top.png`, clip: { x: 0, y: 0, width: 1280, height: 640 } });
